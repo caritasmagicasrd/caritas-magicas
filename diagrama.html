@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitemap & User Flow - Caritas Mágicas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            color: #718096;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            color: #667eea;
+        }
+
+        .tab.active {
+            color: #667eea;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #667eea;
+        }
+
+        .diagram-container {
+            display: none;
+            padding: 2rem 0;
+        }
+
+        .diagram-container.active {
+            display: block;
+        }
+
+        /* Sitemap Styles */
+        .sitemap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .level {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            width: 100%;
+            position: relative;
+        }
+
+        .page-node {
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 1rem;
+            padding: 1.5rem 2rem;
+            min-width: 180px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .page-node:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .page-node.main {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: 700;
+            min-width: 220px;
+        }
+
+        .page-node.conversion {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+        }
+
+        .page-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-desc {
+            font-size: 0.85rem;
+            color: #718096;
+            margin-top: 0.5rem;
+        }
+
+        .page-node.main .page-desc,
+        .page-node.conversion .page-desc {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .connector {
+            position: absolute;
+            background: #cbd5e0;
+            z-index: -1;
+        }
+
+        .connector.vertical {
+            width: 3px;
+            height: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            top: -53px;
+        }
+
+        .connector.horizontal {
+            height: 3px;
+            top: -28px;
+        }
+
+        /* User Flow Styles */
+        .flow {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .step-title {
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .step-description {
+            color: #4a5568;
+            margin-bottom: 1rem;
+        }
+
+        .step-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .action-chip {
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .flow-arrow {
+            width: 3px;
+            height: 40px;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            margin: 0 auto;
+            margin-left: 23px;
+            position: relative;
+        }
+
+        .flow-arrow::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 10px solid #764ba2;
+        }
+
+        .decision {
+            background: #fef5e7;
+            border-left-color: #f39c12;
+        }
+
+        .conversion-point {
+            background: #fce4ec;
+            border-left-color: #f5576c;
+        }
+
+        /* Legend */
+        .legend {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f7fafc;
+            border-radius: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .legend-box {
+            width: 30px;
+            height: 30px;
+            border-radius: 0.25rem;
+            border: 2px solid;
+        }
+
+        .legend-box.main {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+        }
+
+        .legend-box.page {
+            background: white;
+            border-color: #667eea;
+        }
+
+        .legend-box.conversion {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+        }
+
+        .info-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-top: 2rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .info-card {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .tabs {
+                display: none;
+            }
+            .diagram-container {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Caritas Mágicas</h1>
+        <p class="subtitle">Sitemap & User Flow Design</p>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('sitemap')">
+                📊 Sitemap
+            </button>
+            <button class="tab" onclick="switchTab('userflow')">
+                🔄 User Flow
+            </button>
+            <button class="tab" onclick="switchTab('info')">
+                ℹ️ Información
+            </button>
+        </div>
+
+        <!-- SITEMAP -->
+        <div id="sitemap" class="diagram-container active">
+            <div class="sitemap">
+                <!-- Level 0: Home -->
+                <div class="level">
+                    <div class="page-node main">
+                        <div class="page-title">🏠 INICIO</div>
+                        <div class="page-desc">Landing Page Principal</div>
+                    </div>
+                </div>
+
+                <!-- Connectors from home -->
+                <svg width="100%" height="60" style="position: absolute; top: 150px;">
+                    <line x1="50%" y1="0" x2="20%" y2="60" stroke="#cbd5e0" stroke-width="3"/>
+                    <line x1="50%" y1="0" x2="35%" y2="60" stroke="#cbd5e0" stroke-width="3"/>
+                    <line x1="50%" y1="0" x2="50%" y2="60" stroke="#cbd5e0" stroke-width="3"/>
+                    <line x1="50%" y1="0" x2="65%" y2="60" stroke="#cbd5e0" stroke-width="3"/>
+                    <line x1="50%" y1="0" x2="80%" y2="60" stroke="#cbd5e0" stroke-width="3"/>
+                </svg>
+
+                <!-- Level 1: Main Pages -->
+                <div class="level" style="margin-top: 60px;">
+                    <div class="page-node">
+                        <div class="page-title">👥 Nosotros</div>
+                        <div class="page-desc">Historia y valores</div>
+                        <div class="page-desc">Equipo</div>
+                    </div>
+                    <div class="page-node">
+                        <div class="page-title">💼 Servicios</div>
+                        <div class="page-desc">Paquetes Regulares</div>
+                        <div class="page-desc">Eventos Corporativos</div>
+                    </div>
+                    <div class="page-node">
+                        <div class="page-title">🖼️ Galería</div>
+                        <div class="page-desc">Portafolio</div>
+                        <div class="page-desc">Trabajos realizados</div>
+                    </div>
+                    <div class="page-node conversion">
+                        <div class="page-title">📞 Contacto</div>
+                        <div class="page-desc">Calendario</div>
+                        <div class="page-desc">Formulario</div>
+                        <div class="page-desc">✨ CONVERSIÓN</div>
+                    </div>
+                    <div class="page-node">
+                        <div class="page-title">ℹ️ Info</div>
+                        <div class="page-desc">Contacto directo</div>
+                        <div class="page-desc">Redes sociales</div>
+                    </div>
+                </div>
+
+                <!-- Components Section -->
+                <div class="level" style="margin-top: 60px;">
+                    <div style="text-align: center; width: 100%;">
+                        <h3 style="color: #2d3748; margin-bottom: 1.5rem;">📦 Componentes Principales</h3>
+                        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                            <div style="background: #edf2f7; padding: 1rem 1.5rem; border-radius: 0.5rem; border-left: 4px solid #667eea;">
+                                <strong>Header</strong>
+                                <div style="font-size: 0.85rem; color: #718096;">Logo + Navegación + CTA</div>
+                            </div>
+                            <div style="background: #edf2f7; padding: 1rem 1.5rem; border-radius: 0.5rem; border-left: 4px solid #667eea;">
+                                <strong>Hero Section</strong>
+                                <div style="font-size: 0.85rem; color: #718096;">Imagen + Texto + Botones</div>
+                            </div>
+                            <div style="background: #edf2f7; padding: 1rem 1.5rem; border-radius: 0.5rem; border-left: 4px solid #667eea;">
+                                <strong>Calendario</strong>
+                                <div style="font-size: 0.85rem; color: #718096;">Disponibilidad interactiva</div>
+                            </div>
+                            <div style="background: #edf2f7; padding: 1rem 1.5rem; border-radius: 0.5rem; border-left: 4px solid #f5576c;">
+                                <strong>Formulario</strong>
+                                <div style="font-size: 0.85rem; color: #718096;">Punto de conversión</div>
+                            </div>
+                            <div style="background: #edf2f7; padding: 1rem 1.5rem; border-radius: 0.5rem; border-left: 4px solid #667eea;">
+                                <strong>Footer</strong>
+                                <div style="font-size: 0.85rem; color: #718096;">Enlaces + Info + Redes</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-box main"></div>
+                    <span>Página Principal</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box page"></div>
+                    <span>Páginas Secundarias</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box conversion"></div>
+                    <span>Punto de Conversión</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- USER FLOW -->
+        <div id="userflow" class="diagram-container">
+            <div class="flow">
+                <!-- Step 1 -->
+                <div class="flow-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">🚀 Entrada al Sitio</div>
+                        <div class="step-description">
+                            El usuario llega a la página de Inicio (Landing Page) desde redes sociales, búsqueda orgánica, o referencia directa.
+                        </div>
+                        <div class="step-actions">
+                            <span class="action-chip">Ver Hero Section</span>
+                            <span class="action-chip">Leer propuesta de valor</span>
+                            <span class="action-chip">Ver estadísticas (500+ eventos)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flow-arrow"></div>
+
+                <!-- Step 2 -->
+                <div class="flow-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content decision">
+                        <div class="step-title">🤔 Exploración Inicial</div>
+                        <div class="step-description">
+                            El usuario decide qué información necesita primero. Puede tomar diferentes caminos según su interés.
+                        </div>
+                        <div class="step-actions">
+                            <span class="action-chip">→ Ver Servicios/Paquetes</span>
+                            <span class="action-chip">→ Ver Galería</span>
+                            <span class="action-chip">→ Conocer el negocio</span>
+                            <span class="action-chip">→ Contactar directamente</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flow-arrow"></div>
+
+                <!-- Step 3 -->
+                <div class="flow-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">📋 Revisión de Servicios</div>
+                        <div class="step-description">
+                            El usuario navega a la sección de Servicios para ver los paquetes disponibles y precios.
+                        </div>
+                        <div class="step-actions">
+                            <span class="action-chip">Comparar paquetes regulares (RD$4,000-8,500)</span>
+                            <span class="action-chip">Ver eventos corporativos (RD$8,000-15,500)</span>
+                            <span class="action-chip">Leer qué incluyen</span>
+                            <span class="action-chip">Ver temáticas disponibles</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flow-arrow"></div>
+
+                <!-- Step 4 -->
+                <div class="flow-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">🖼️ Validación Visual (Opcional)</div>
+                        <div class="step-description">
+                            Usuario visita la Galería para ver trabajos anteriores y validar la calidad del servicio.
+                        </div>
+                        <div class="step-actions">
+                            <span class="action-chip">Ver fotos de eventos</span>
+                            <span class="action-chip">Apreciar diferentes diseños</span>
+                            <span class="action-chip">Generar confianza</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flow-arrow"></div>
+
+                <!-- Step 5 -->
+                <div class="flow-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content decision">
+                        <div class="step-title">💭 Decisión de Contacto</div>
+                        <div class="step-description">
+                            El usuario decide si está listo para solicitar una cotización o necesita más información.
+                        </div>
+                        <div class="step-actions">
+                            <span class="action-chip">✅ Listo para cotizar</span>
+                            <span class="action-chip">❓ Leer "Nosotros"</span>
+                            <span class="action-chip">🔙 Volver a servicios</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flow-arrow"></div>
+
+                <!-- Step 6 -->
+                <div class="flow-step">
+                    <div class="step-number">6</div>
+                    <div class="step-content conversion-point">
+                        <div class="step-title">📅 Página de Contacto - CONVERSIÓN</div>
+                        <div class="step-description">
+                            El usuario llega al punto de conversión principal: el formulario de cotización.
+                        </div>
+                        <div class="step-actions">
+                            <span class="action-chip">🗓️ Ver calendario de disponibilidad</span>
+                            <span class="action-chip">📝 Llenar formulario</span>
+                            <span class="action-chip">📧 Enviar cotización</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flow-arrow"></div>
+
+                <!-- Step 7 -->
+                <div class="flow-step">
+                    <div class="step-number">7</div>
+                    <div class="step-content conversion-point">
+                        <div class="step-title">✉️ Envío de Solicitud</div>
+                        <div class="step-description">
+                            El formulario abre el cliente de correo del usuario con todos los datos pre-llenados y envía a: Caritasmagicasrd@gmail.com
+                        </div>
+                        <div class="step-actions">
+                            <span class="action-chip">✅ Mensaje de confirmación</span>
+                            <span class="action-chip">📧 Email enviado</span>
+                            <span class="action-chip">⏱️ Respuesta en 24hrs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flow-arrow"></div>
+
+                <!-- Step 8 -->
+                <div class="flow-step">
+                    <div class="step-number">8</div>
+                    <div class="step-content" style="background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%); border-left-color: #48bb78;">
+                        <div class="step-title">🎉 Conversión Completada</div>
+                        <div class="step-description">
+                            El usuario ha completado el proceso de solicitud de cotización. Ahora espera la respuesta del equipo de Caritas Mágicas.
+                        </div>
+                        <div class="step-actions">
+                            <span class="action-chip">✨ Lead generado exitosamente</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alternative Paths -->
+            <div style="margin-top: 3rem; padding: 2rem; background: #fff5f5; border-radius: 1rem; border-left: 4px solid #fc8181;">
+                <h3 style="color: #c53030; margin-bottom: 1rem;">⚡ Rutas Alternativas Rápidas</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="padding: 0.5rem 0; color: #2d3748;">
+                        <strong>→ CTA Header:</strong> Click en "Cotizar Ahora" → Ir directo a Contacto (Paso 6)
+                    </li>
+                    <li style="padding: 0.5rem 0; color: #2d3748;">
+                        <strong>→ Botón Hero:</strong> Click en "Reserva Tu Evento" → Ir directo a Contacto (Paso 6)
+                    </li>
+                    <li style="padding: 0.5rem 0; color: #2d3748;">
+                        <strong>→ Botones Paquetes:</strong> Click en "Reservar" → Ir directo a Contacto (Paso 6)
+                    </li>
+                    <li style="padding: 0.5rem 0; color: #2d3748;">
+                        <strong>→ Footer:</strong> Links a redes sociales o email directo
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- INFORMATION -->
+        <div id="info" class="diagram-container">
+            <div class="info-section">
+                <h2 style="text-align: center; margin-bottom: 0.5rem;">📋 Resumen del Proyecto</h2>
+                <p style="text-align: center; opacity: 0.9;">Caritas Mágicas - Servicio de Pinta Caritas en República Dominicana</p>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>🎯 Objetivo del Sitio</h3>
+                        <p>Promocionar y generar cotizaciones para el servicio de pinta caritas en eventos infantiles, escolares y corporativos en República Dominicana.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>👥 Público Objetivo</h3>
+                        <p>Padres de familia organizando fiestas infantiles, escuelas planificando eventos, y empresas buscando entretenimiento para eventos corporativos.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>💰 Modelo de Precios</h3>
+                        <p>
+                            <strong>Regulares:</strong> RD$4,000 - RD$8,500<br>
+                            <strong>Corporativos:</strong> RD$8,000 - RD$15,500<br>
+                            <em>+ Costo de traslado</em>
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <h3>🎨 Temática</h3>
+                        <p>Diseño colorido y alegre con gradientes de rosa, morado y azul. Fotografías de niños felices con caras pintadas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div style="background: #f7fafc; padding: 2rem; border-radius: 1rem;">
+                    <h3 style="color: #2d3748; margin-bottom: 1rem;">📄 Estructura de Páginas</h3>
+                    <ul style="color: #4a5568; line-height: 1.8;">
+                        <li><strong>Inicio:</strong> Landing page con hero, preview de servicios y galería</li>
+                        <li><strong>Nosotros:</strong> Historia, valores, equipo de artistas</li>
+                        <li><strong>Servicios:</strong> Paquetes regulares y corporativos detallados</li>
+                        <li><strong>Galería:</strong> Portafolio de trabajos realizados</li>
+                        <li><strong>Contacto:</strong> Calendario + Formulario de cotización</li>
+                    </ul>
+                </div>
+
+                <div style="background: #f7fafc; padding: 2rem; border-radius: 1rem;">
+                    <h3 style="color: #2d3748; margin-bottom: 1rem;">✨ Funcionalidades Clave</h3>
+                    <ul style="color: #4a5568; line-height: 1.8;">
+                        <li><strong>Navegación SPA:</strong> Una sola página con secciones dinámicas</li>
+                        <li><strong>Calendario Interactivo:</strong> Muestra disponibilidad real (verde/rojo)</li>
+                        <li><strong>Formulario Inteligente:</strong> Se integra con selección de calendario</li>
+                        <li><strong>Email Directo:</strong> Envía a Caritasmagicasrd@gmail.com</li>
+                        <li><strong>Responsive:</strong> Funciona en móvil, tablet y desktop</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); padding: 2rem; border-radius: 1rem; color: white; text-align: center;">
+                <h3 style="margin-bottom: 1rem;">🎯 Meta de Conversión</h3>
+                <p style="font-size: 1.2rem; font-weight: 600;">
+                    Lograr que los visitantes completen el formulario de cotización
+                </p>
+                <p style="opacity: 0.9; margin-top: 0.5rem;">
+                    KPI Principal: Número de solicitudes de cotización recibidas por email
+                </p>
+            </div>
+
+            <div style="margin-top: 2rem; padding: 2rem; background: #edf2f7; border-radius: 1rem; border: 2px dashed #667eea;">
+                <h3 style="color: #2d3748; margin-bottom: 1rem; text-align: center;">📞 Información de Contacto</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; text-align: center;">
+                    <div>
+                        <strong style="color: #667eea;">📧 Email:</strong><br>
+                        <span style="color: #4a5568;">Caritasmagicasrd@gmail.com</span>
+                    </div>
+                    <div>
+                        <strong style="color: #667eea;">📱 Teléfono:</strong><br>
+                        <span style="color: #4a5568;">+1 (809) 555-1234</span>
+                    </div>
+                    <div>
+                        <strong style="color: #667eea;">📍 Ubicación:</strong><br>
+                        <span style="color: #4a5568;">República Dominicana</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update diagram containers
+            document.querySelectorAll('.diagram-container').forEach(container => {
+                container.classList.remove('active');
+            });
+            document.getElementById(tabName).classList.add('active');
+        }
+    </script>
+</body>
+</html>

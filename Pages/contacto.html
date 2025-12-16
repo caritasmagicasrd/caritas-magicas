@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Caritas Mágicas - El arte de crear sonrisas</title>
+    <link rel="stylesheet" href="../CSS/Style.css" />
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <a href="../index.html" class="logo">
+            <div class="logo-icon">
+              <img src="../img/logo.png.png" alt="Logo" width="90" height="70" />
+            </div>
+            <div class="logo-text">
+              <h1>Caritas Mágicas</h1>
+              <p>El arte de crear sonrisas</p>
+            </div>
+          </a>
+
+          <nav id="desktop-nav">
+            <a href="../index.html">Inicio</a>
+            <a href="nosotros.html">Nosotros</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="galeria.html">Galería</a>
+            <a href="contacto.html" class="active">Contacto</a>
+          </nav>
+
+          <button class="cta-button desktop">
+            <a href="contacto.html" class="botones">Cotizar Ahora</a>
+          </button>
+        </div>
+
+        <div class="mobile-nav" id="mobile-nav">
+          <a href="../index.html">Inicio</a>
+          <a href="nosotros.html">Nosotros</a>
+          <a href="servicios.html">Servicios</a>
+          <a href="galeria.html">Galería</a>
+          <a href="contacto.html" class="active">Contacto</a>
+
+          <button class="cta-button">
+            <a href="contacto.html" class="botones">Cotizar Ahora</a>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contacto -->
+
+    <div class="py-20">
+      <div class="container">
+        <div class="text-center mb-16">
+          <span class="badge badge-green">Contáctanos</span>
+          <h2 class="mb-4">Reserva Tu Evento</h2>
+          <p style="color: var(--gray-600); max-width: 800px; margin: 0 auto">
+            Revisa nuestra disponibilidad en el calendario y completa el
+            formulario. Te enviaremos la cotización por correo electrónico y/o
+            por mensaje privado.
+          </p>
+        </div>
+
+        <div
+          style="
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+          "
+        >
+          <!-- Calendario -->
+          <div>
+            <h3 class="mb-4">📅 Verifica Disponibilidad</h3>
+            <div class="calendar-container">
+              <div class="calendar-header">
+                <button class="calendar-nav-btn" onclick="previousMonth()">
+                  <svg
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M15 18l-6-6 6-6" />
+                  </svg>
+                </button>
+                <h3 id="calendar-month-year"></h3>
+                <button class="calendar-nav-btn" onclick="nextMonth()">
+                  <svg
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M9 18l6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
+              <div class="calendar-grid" id="calendar-grid"></div>
+              <div class="calendar-legend">
+                <div class="legend-item">
+                  <div
+                    class="legend-dot"
+                    style="background: var(--green-500)"
+                  ></div>
+                  <span style="color: var(--gray-600)">Disponible</span>
+                </div>
+                <div class="legend-item">
+                  <div
+                    class="legend-dot"
+                    style="background: var(--red-500)"
+                  ></div>
+                  <span style="color: var(--gray-600)">Ocupado</span>
+                </div>
+                <div class="legend-item">
+                  <div
+                    class="legend-dot"
+                    style="background: var(--purple-600)"
+                  ></div>
+                  <span style="color: var(--gray-600)">Seleccionado</span>
+                </div>
+              </div>
+            </div>
+            <div
+              id="selected-date-display"
+              class="hidden"
+              style="
+                margin-top: 1rem;
+                padding: 1rem;
+                background: var(--purple-50);
+                border: 1px solid var(--purple-200);
+                border-radius: 0.75rem;
+                text-align: center;
+                color: var(--purple-900);
+              "
+            ></div>
+          </div>
+
+          <!-- Contact Info -->
+          <div>
+            <h3 class="mb-4">Información de Contacto</h3>
+            <div
+              style="
+                background: white;
+                border: 1px solid var(--gray-200);
+                padding: 1.5rem;
+                border-radius: 1rem;
+                margin-bottom: 1rem;
+              "
+            >
+              <div
+                style="
+                  color: var(--gray-900);
+                  font-weight: 600;
+                  margin-bottom: 0.25rem;
+                "
+              >
+                Teléfono / WhatsApp
+              </div>
+              <a
+                href="tel:+18099628540"
+                style="color: var(--purple-600); text-decoration: none"
+                >+1 (809) 962-8540</a
+              >
+            </div>
+            <div
+              style="
+                background: white;
+                border: 1px solid var(--gray-200);
+                padding: 1.5rem;
+                border-radius: 1rem;
+                margin-bottom: 1rem;
+              "
+            >
+              <div
+                style="
+                  color: var(--gray-900);
+                  font-weight: 600;
+                  margin-bottom: 0.25rem;
+                "
+              >
+                Email
+              </div>
+              <a
+                href="mailto:Caritasmagicasrd@gmail.com"
+                style="
+                  color: var(--pink-600);
+                  text-decoration: none;
+                  word-break: break-all;
+                "
+                >Caritasmagicasrd@gmail.com</a
+              >
+            </div>
+            <div
+              style="
+                background: white;
+                border: 1px solid var(--gray-200);
+                padding: 1.5rem;
+                border-radius: 1rem;
+                margin-bottom: 1rem;
+              "
+            >
+              <div
+                style="
+                  color: var(--gray-900);
+                  font-weight: 600;
+                  margin-bottom: 0.25rem;
+                "
+              >
+                Ubicación
+              </div>
+              <div style="color: var(--gray-600)">
+                República Dominicana<br />Servicio a domicilio
+              </div>
+            </div>
+            <div class="alert alert-warning">
+              <strong>💡 Consejo:</strong> Reserva con al menos 2 semanas de
+              anticipación para garantizar disponibilidad.
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario -->
+        <div style="max-width: 800px; margin: 0 auto">
+          <div id="success-message" class="success-message hidden">
+            <div class="success-icon">
+              <svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="mb-2">¡Solicitud Enviada!</h3>
+            <p style="color: var(--gray-600)">
+              Gracias por contactarnos. Revisaremos tu solicitud y nos pondremos
+              en contacto contigo muy pronto.
+            </p>
+          </div>
+
+          <form
+            id="contact-form"
+            action="https://api.web3forms.com/submit"
+            method="POST"
+          >
+            <!-- Acceso key de Web3Forms -->
+            <input
+              type="hidden"
+              name="access_key"
+              value="aa9e4c0c-18ef-455d-a019-633e023092b9"
+            />
+
+            <!-- Página de gracias -->
+            <input
+              type="hidden"
+              name="redirect"
+              value="https://caritasmagicasrd.com/gracias.html"
+            />
+
+            <!-- Para evitar bots -->
+            <input type="hidden" name="botcheck" value="" />
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="name">Nombre Completo *</label>
+                <input type="text" id="name" name="Nombre" required />
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Teléfono *</label>
+                <input type="tel" id="phone" name="Teléfono" required />
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="Email" required />
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="eventDate">Fecha del Evento *</label>
+                <input
+                  type="date"
+                  id="eventDate"
+                  name="Fecha del evento"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="eventType">Tipo de Evento *</label>
+                <select id="eventType" name="Tipo de evento" required>
+                  <option value="">Selecciona...</option>
+                  <option value="cumpleanos">Cumpleaños</option>
+                  <option value="escolar">Evento Escolar</option>
+                  <option value="corporativo">Evento Corporativo</option>
+                  <option value="social">Evento Social</option>
+                  <option value="festival">Festival/Feria</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="guestCount">Número de Invitados *</label>
+                <input
+                  type="number"
+                  id="guestCount"
+                  name="Invitados"
+                  min="1"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="package">Paquete de Interés</label>
+                <select id="package" name="Paquete">
+                  <option value="">Selecciona...</option>
+                  <option value="Paquete1">Eventos privados</option>
+                  <option value="1hora">
+                    1 Hora - Hasta 15 personas - RD$4,000
+                  </option>
+                  <option value="2horas">
+                    2 Horas - Hasta 25 personas - RD$5,500
+                  </option>
+                  <option value="3horas">
+                    3 Horas - Hasta 35 personas - RD$7,000
+                  </option>
+                  <option value="4horas">
+                    4 Horas - Hasta 45 personas - RD$8,500
+                  </option>
+
+                  <option value="Paquete2">Eventos Corporativos</option>
+                  <option value="1horaCorp">
+                    1 Hora - Hasta 50 personas - RD$8,000
+                  </option>
+                  <option value="2horasCorp">
+                    2 Horas - Hasta 100 personas - RD$10,500
+                  </option>
+                  <option value="3horasCorp">
+                    3 Horas - Hasta 150 personas - RD$13,000
+                  </option>
+                  <option value="4horasCorp">
+                    4 Horas - Hasta 200 personas - RD$15,500
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="location">Ubicación del Evento *</label>
+              <input type="text" id="location" name="Ubicación" required />
+            </div>
+            <br />
+
+            <div class="form-group full-width">
+              <label>Temática del Evento *</label>
+              <input type="text" name="Temática" required />
+            </div>
+            <br />
+
+            <div class="form-group">
+              <label>Hora de Comienzo *</label>
+              <select name="Hora de inicio" required>
+                <option value="">Selecciona...</option>
+                <option>6:00 am</option>
+                <option>6:30 am</option>
+                <option>7:00 am</option>
+                <option>7:30 am</option>
+                <option>8:00 am</option>
+                <option>8:30 am</option>
+                <option>9:00 am</option>
+                <option>9:30 am</option>
+                <option>10:00 am</option>
+                <option>10:30 am</option>
+                <option>11:00 am</option>
+                <option>11:30 am</option>
+                <option>12:00 pm</option>
+                <option>1:00 pm</option>
+                <option>2:00 pm</option>
+                <option>3:00 pm</option>
+                <option>4:00 pm</option>
+                <option>5:00 pm</option>
+                <option>6:00 pm</option>
+                <option>7:00 pm</option>
+                <option>8:00 pm</option>
+                <option>9:00 pm</option>
+                <option>10:00 pm</option>
+              </select>
+            </div>
+            <br />
+
+            <div class="form-group full-width">
+              <label for="message">Mensaje Adicional</label>
+              <textarea id="message" name="Mensaje" rows="4"></textarea>
+            </div>
+            <br />
+
+            <button
+              type="submit"
+              class="btn-primary"
+              style="width: 100%; margin-top: 1rem"
+            >
+              Enviar Solicitud
+            </button>
+          </form>
+
+          <br />
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-section">
+            <div class="logo" style="margin-bottom: 1rem">
+              <div class="logo-icon">
+                <img src="../img/logo.png.png" alt="Logo" width="80" height="60" />
+              </div>
+              <div class="logo-text">
+                <h4 style="color: white">Caritas Mágicas</h4>
+                <p style="font-size: 0.75rem; color: var(--gray-400)">
+                  El arte de crear sonrisas
+                </p>
+              </div>
+            </div>
+            <p>Creando sonrisas y recuerdos mágicos en República Dominicana</p>
+
+            <div class="social-links">
+              <a
+                href="https://www.facebook.com/share/179PoPRYoX/?mibextid=wwXIfr"
+                class="social-link"
+                target="_blank"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="https://www.instagram.com/caritasmagicasrd?igsh=Y2U2dTdsN29oNDFl"
+                class="social-link"
+                target="_blank"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path
+                    d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01"
+                  />
+                </svg>
+              </a>
+              <a href="mailto:Caritasmagicasrd@gmail.com" class="social-link">
+                <svg
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                  />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-section">
+            <h4>Navegación</h4>
+            <a href="../index.html">Inicio</a>
+            <a href="nosotros.html">Nosotros</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="galeria.html">Galería</a>
+            <a href="contacto.html">Contacto</a>
+          </div>
+
+          <div class="footer-section">
+            <h4>Servicios</h4>
+            <p>Fiestas Infantiles</p>
+            <p>Eventos Escolares</p>
+            <p>Festivales y Ferias</p>
+            <p>Eventos Corporativos</p>
+            <p>Diseños Personalizados</p>
+          </div>
+
+          <div class="footer-section">
+            <h4>Contacto</h4>
+            <a href="tel:+18099628540">+1 (809) 962-8540</a>
+            <a href="mailto:Caritasmagicasrd@gmail.com"
+              >Caritasmagicasrd@gmail.com</a
+            >
+            <p>República Dominicana<br />Servicio a domicilio</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>Con amor para la República Dominicana ❤️</p>
+          <p>© 2025 Caritas Mágicas. Todos los derechos reservados.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function toggleMobileMenu() {
+        document.getElementById("mobile-nav").classList.toggle("active");
+      }
+
+      // Calendar
+      let currentDate = new Date();
+      let selectedDate = null;
+
+      const bookedDates = [
+        new Date(2025, 11, 6),
+        new Date(2025, 11, 7),
+        new Date(2025, 11, 8),
+        new Date(2025, 11, 9),
+        new Date(2025, 11, 10),
+        new Date(2025, 11, 11),
+        new Date(2025, 11, 12),
+        new Date(2025, 11, 13),
+        new Date(2025, 11, 14),
+        new Date(2025, 11, 18),
+        new Date(2025, 11, 19),
+        new Date(2025, 11, 22),
+        new Date(2025, 11, 23),
+        new Date(2026, 0, 1),
+        new Date(2025, 11, 20),
+      ];
+
+      const monthNames = [
+        "Enero",
+        "Febrero",
+        "Marzo",
+        "Abril",
+        "Mayo",
+        "Junio",
+        "Julio",
+        "Agosto",
+        "Septiembre",
+        "Octubre",
+        "Noviembre",
+        "Diciembre",
+      ];
+      const dayNames = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+
+      function renderCalendar() {
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+
+        document.getElementById(
+          "calendar-month-year"
+        ).textContent = `${monthNames[month]} ${year}`;
+
+        const firstDay = new Date(year, month, 1);
+        const lastDay = new Date(year, month + 1, 0);
+        const daysInMonth = lastDay.getDate();
+        const startingDayOfWeek = firstDay.getDay();
+
+        let html = "";
+
+        // Day names
+        dayNames.forEach((day) => {
+          html += `<div class="calendar-day-name">${day}</div>`;
+        });
+
+        // Empty cells
+        for (let i = 0; i < startingDayOfWeek; i++) {
+          html += "<div></div>";
+        }
+
+        // Days
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const date = new Date(year, month, day);
+          date.setHours(0, 0, 0, 0);
+
+          const isPast = date < today;
+          const isBooked = bookedDates.some(
+            (d) =>
+              d.getDate() === date.getDate() &&
+              d.getMonth() === date.getMonth() &&
+              d.getFullYear() === date.getFullYear()
+          );
+          const isSelected =
+            selectedDate &&
+            date.getDate() === selectedDate.getDate() &&
+            date.getMonth() === selectedDate.getMonth() &&
+            date.getFullYear() === selectedDate.getFullYear();
+
+          let classes = "calendar-day";
+          if (isPast) classes += " disabled";
+          if (isBooked) classes += " booked disabled";
+          if (isSelected) classes += " selected";
+
+          let indicator = "";
+          if (!isPast) {
+            if (isBooked) {
+              indicator = '<div class="calendar-indicator booked"></div>';
+            } else {
+              indicator = '<div class="calendar-indicator available"></div>';
+            }
+          }
+
+          html += `
+                    <button class="${classes}" 
+                            onclick="selectDate(${year}, ${month}, ${day})"
+                            ${isPast || isBooked ? "disabled" : ""}>
+                        ${day}
+                        ${indicator}
+                    </button>
+                `;
+        }
+
+        document.getElementById("calendar-grid").innerHTML = html;
+      }
+
+      function selectDate(year, month, day) {
+        const date = new Date(year, month, day);
+        const isPast = date < new Date();
+        const isBooked = bookedDates.some(
+          (d) =>
+            d.getDate() === date.getDate() &&
+            d.getMonth() === date.getMonth() &&
+            d.getFullYear() === date.getFullYear()
+        );
+
+        if (isPast || isBooked) return;
+
+        selectedDate = date;
+        renderCalendar();
+
+        // Update form
+        const formattedDate = date.toISOString().split("T")[0];
+        document.getElementById("eventDate").value = formattedDate;
+
+        // Show selected date
+        const display = document.getElementById("selected-date-display");
+        display.textContent = `Fecha seleccionada: ${date.toLocaleDateString(
+          "es-DO",
+          {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          }
+        )}`;
+        display.classList.remove("hidden");
+      }
+
+      function previousMonth() {
+        currentDate.setMonth(currentDate.getMonth() - 1);
+        renderCalendar();
+      }
+
+      function nextMonth() {
+        currentDate.setMonth(currentDate.getMonth() + 1);
+        renderCalendar();
+      }
+
+      // Form submission
+      function handleSubmit(event) {
+        event.preventDefault();
+
+        const formData = new FormData(event.target);
+        const data = Object.fromEntries(formData);
+
+        const emailBody = `
+NUEVA SOLICITUD DE COTIZACIÓN - CARITAS MÁGICAS
+
+DATOS DEL CLIENTE:
+Nombre: ${data.name}
+Email: ${data.email}
+Teléfono: ${data.phone}
+
+DETALLES DEL EVENTO:
+Fecha del Evento: ${data.eventDate}
+Tipo de Evento: ${data.eventType}
+Número de Invitados: ${data.guestCount}
+Paquete de Interés: ${data.package || "No especificado"}
+Ubicación: ${data.location}
+
+MENSAJE ADICIONAL:
+${data.message || "Sin mensaje adicional"}
+            `.trim();
+
+        window.location.href = `mailto:Caritasmagicasrd@gmail.com?subject=Solicitud de Cotización - ${
+          data.name
+        }&body=${encodeURIComponent(emailBody)}`;
+
+        // Show success message
+        document.getElementById("contact-form").classList.add("hidden");
+        document.getElementById("success-message").classList.remove("hidden");
+
+        setTimeout(() => {
+          document.getElementById("contact-form").classList.remove("hidden");
+          document.getElementById("success-message").classList.add("hidden");
+          event.target.reset();
+          selectedDate = null;
+          document
+            .getElementById("selected-date-display")
+            .classList.add("hidden");
+        }, 3000);
+      }
+
+      // Initialize calendar on page load
+      renderCalendar();
+    </script>
+  </body>
+</html>
